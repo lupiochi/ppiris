@@ -77,6 +77,8 @@ def main():
     if args.embeddings and (args.bacterial_embeddings or args.human_embeddings):
         parser.error("Use either --embeddings OR the bacterial/human pair, not both.")
 
+    setup_logging(save_dir)
+
     cfg = TrainConfig()
     for k in ["epochs","batch_size","lr","weight_decay","early_stopping_patience"]:
         v = getattr(args, k)
@@ -144,7 +146,6 @@ def main():
     # resume / dirs
     save_dir = args.save_dir or timestamp_dir("saved_models", "ppiris")
     ensure_dir(save_dir)
-    setup_logging(save_dir)  # redirect stdout to log file too
 
     print(f"Command line arguments: {args}")
 
@@ -310,7 +311,7 @@ def main():
                 break
 
         # epoch plots & confusion matrices
-        from training_and_inference.plots import plot_loss_curve, plot_roc_auc
+        from .plots import plot_loss_curve, plot_roc_auc
         plot_loss_curve(train_losses, val_losses, save_dir)
         plot_roc_auc(roc_aucs, save_dir)
         plot_pr_curve_local(y_true, y_prob, weights, save_dir)
@@ -332,4 +333,4 @@ def main():
     print(f"\nTraining complete. Best {args.key_metric}: {best_metric_val:.4f}. Artifacts in: {save_dir}")
 
 if __name__ == "__main__":
-    pass  # needed for logging redirection
+    main()
