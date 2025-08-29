@@ -1,0 +1,112 @@
+EvolutionaryScale Inference Clickthrough License Agreement
+Please read this EvolutionaryScale Inference Clickthrough License Agreement (the “Agreement”) carefully before using the Licensed Models (as defined below), which are offered by EvolutionaryScale, PBC (“ES”).  
+
+‍
+
+By either (a) purchasing a license to, using or accessing the SageMaker Licensed Models through SageMaker; or (b) purchasing a license to, or otherwise using or accessing for any Commercial Purpose or as part of an Industry Model Research Preview, the Forge Licensed Models through Forge, You hereby agree that You have read and agree to be bound by this Agreement. If You are accessing the Licensed Models on behalf of an organization or entity, You represent and warrant You are authorized to enter into this Agreement on that organization’s or entity’s behalf and bind them to this Agreement (in which case, the references to “You” and “Your” in this Agreement, except for in this sentence, refer to that organization or entity).  
+
+‍
+
+Definitions. 
+In addition to other terms defined elsewhere in this Agreement, the terms below have the following meanings.
+
+‍
+
+“Commercial Entity” means any entity engaged in any activity intended for or directed toward commercial advantage or monetary compensation, including, without limitation, the development of any product or service intended to be sold or made available for a fee, expressly excluding Non-Commercial Entities. 
+ 
+
+“Commercial Purpose” means any use of the Forge Licensed Models for or on behalf of a Commercial Entity or for sponsored research purposes (funded by a Commercial Entity) or any other use of the Licensed Models or Outputs that is intended for or directed toward commercial advantage or monetary compensation, or the facilitation of development of any product or service to be sold or made available for a fee.
+‍
+
+“Forge” means ES’s Forge application programming interface available at https://forge.evolutionaryscale.ai, as may be updated and amended from time to time.  
+‍
+
+“Forge Licensed Models” means EvolutionaryScale ESM-3, ESMC 300M and/or ESMC 600M Models made available to You through Forge, as may be updated and amended from time to time.
+‍
+
+“Inference Fees” means all applicable inference costs and fees charged for access to and use of the SageMaker Licensed Models through SageMaker.
+‍
+
+“Industry Model Research Preview” means a grant of access to the Forge Licensed Model on an unpaid trial basis.
+‍
+
+“Industry Model Research Preview Term” means the limited term, which may be terminated by ES at any time in ES’s sole discretion, during which ES may make the Forge Licensed Models available for Your access as an Industry Model Research Preview, which shall expire when the Usage Limitations have been met.
+‍
+
+“License Fees” means all applicable costs and fees charged for access to and use of the Forge Licensed Models through Forge.
+‍
+
+“Licensed Models” means the Forge Licensed Models and the SageMaker Licensed Models.
+‍
+
+“Non-Commercial Entities” means any universities, non-profit organizations, not-for-profit entities, research institutes and educational and governmental bodies that are not, in each case, engaged in: (w) use of the Licensed Models or Outputs for a Commercial Purpose; (x) the provision of Outputs as a service; (y) the patenting or licensing of any Outputs in connection with drug development; or (z) the use of any ES models for sponsored research purposes.
+‍
+
+“Output” means any output, including any protein sequence, structure prediction, functional annotation, molecule, descriptions of a molecule, model, sequence, text, and/or image that is elicited by, or otherwise provided to, You in connection with Your use of the Licensed Models.
+‍
+
+“Permitted Purpose” means use for drug, medication or pharmaceutical discovery and development, identification of molecular or biological targets, hits or leads, selection of drug candidates and optimization of leads, engineering enzymes and other proteins for synthetic biology and other applications and protein engineering and optimization of protein properties. 
+‍
+
+“SageMaker” means the Amazon Web Services SageMaker platform.
+‍
+
+“SageMaker Licensed Models” means EvolutionaryScale ESMC 300M, ESMC 600M and/or ESMC 6B Models made available to You through SageMaker at https://aws.amazon.com/marketplace/seller-profile?id=seller-iw2nbscescndm, as may be updated and amended from time to time. 
+‍
+
+“Usage Limitations” means any time or usage limitations communicated to You as part of Your license onboarding process, or otherwise, through Forge that restrict or limit Your use of the Forge Licensed Models.
+‍
+
+“You” or “Your” means the individual entering into this Agreement or the organization or entity on whose behalf such individual is entering into this Agreement. 
+‍
+
+Use of Licensed Models and Outputs. 
+Subject to the terms and conditions of this Agreement, ES grants You a non-sublicensable, non-exclusive license to internally access and use the Licensed Models for the Permitted Purpose subject to any applicable Usage Limitations. As between You and EvolutionaryScale, and to the extent permitted by applicable law, You will own all Output, and EvolutionaryScale hereby makes and agrees to make all assignments to accomplish the foregoing ownership. Notwithstanding anything to the contrary herein, You may not: (a) reproduce, distribute, license or resell access to or copies of the Licensed Models or Output, including, for example, for incorporation into any commercial application programming interface; (b) use the Licensed Models for or on behalf of a third party; (c) use the Licensed Models or any Output to develop models that compete with EvolutionaryScale or any of EvolutionaryScale’s models or offerings; (d) use any Output to bypass inferencing the Licensed Models or any of EvolutionaryScale’s other models or offerings, including, without limitation, by training a distilled model; or (e) use any Output to develop or improve any other language model, foundation model or other generalist biological model. Without limiting the foregoing restrictions, if You access the Licensed Models as part of an Industry Model Research Preview, You may not use the Outputs for any Commercial Purpose other than for Your own internal research purposes. Your access to and use of Forge may be interrupted for the duration of any scheduled, unscheduled, or unanticipated downtime, suspension or other unavailability of any portion or all of Forge, for any reason and in ES’s sole discretion. ES shall have no liability whatsoever for any damage, liabilities, losses (including any loss of data or profits) or any other consequences that You may incur as a result of any downtime, suspension or other unavailability of Forge. Your use of the Licensed Models and Outputs is also subject to the ES Acceptable Use Policy available at https://evolutionaryscale.ai/policies/acceptable-use-policy, as may be updated and amended from time to time (the “AUP”), the terms of which are incorporated herein by reference. If any conflict arises between this Agreement and the AUP, the terms that are more restrictive of Your use of the Licensed Models and Outputs shall govern and control.
+
+‍
+
+Industry Model Research Preview; Forge License Fees. 
+If You are using the Forge Licensed Models in connection with an Industry Model Research Preview, the Forge Licensed Models will be provided to You during the Industry Model Research Preview Term and upon termination or expiration of the Industry Model Research Preview Term, You must cease all access to and use of Forge and the Forge Licensed Models. If You wish to continue using Forge or the Forge Licensed Models after the Industry Model Research Preview Term has terminated or expired, or to use Outputs for any non-research Commercial Purpose, please contact ES at licenses@evolutionaryscale.ai to discuss a paid license to use Forge or the Forge Licensed Models, as applicable. Except for during the Industry Model Research Preview Term, the Forge Licensed Models will be provided to You on a paid licensing basis. You will pay and be solely responsible for all License Fees in accordance with the payment terms presented to You through Forge. All License Fees paid are non-refundable and are not subject to set-off.
+
+‍
+
+SageMaker Inference Fees.  The SageMaker Licensed Models will be provided to You on a pay-as-you-go basis with no minimum Inference Fees. You will pay and be solely responsible for all applicable Inference Fees based on Your access to and use of the SageMaker Licensed Models in accordance with the payment terms presented to You through SageMaker. All Inference Fees paid are non-refundable and are not subject to set-off.
+‍
+
+Licensing Process. 
+ES may collect, from You or automatically through Your use of the Licensed Models, certain registration information and usage information. ES will collect, use, handle, disclose and secure any such information in accordance with ES’s Privacy Policy available at https://www.evolutionaryscale.ai/policies/privacy, as may be updated from time to time. In connection with Your use of Forge, You may be required to sign up for an account, select a password and user name (“ES User ID”), and provide ES with certain information or data, such as Your contact information. You promise to provide ES with accurate, complete, and updated registration information about yourself. You will not share Your ES User ID, account or password with anyone, and You must protect the security of your ES User ID, account, password and any other credentials. You are responsible for any activity associated with Your ES User ID and account. ES may also provide You with access code(s) (e.g., password, key, tokens, etc.; collectively “Access Codes”) to access Forge and You must protect the confidentiality of such Access Codes. You may not sell, transfer, sublicense or otherwise disclose your Access Codes to any other party. You may not modify or attempt to circumvent the Access Codes. You are responsible for maintaining the secrecy and security of the Access Codes. 
+
+‍
+
+Disclaimer of Warranty.  
+UNLESS REQUIRED BY APPLICABLE LAW OR OTHERWISE EXPRESSLY AGREED MUTUALLY AGREED UPON BY YOU AND ES IN WRITING, ES PROVIDES THE LICENSED MODELS ON AN "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, CORRECTNESS, RELIABILITY OR FITNESS FOR A PARTICULAR PURPOSE, ALL OF WHICH ARE HEREBY DISCLAIMED. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING THE LICENSED MODELS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR EXERCISE OF PERMISSIONS UNDER THIS AGREEMENT.
+
+‍
+
+Entire Agreement.  
+This Agreement and any other agreements between either ES or SageMaker, on the one hand, and You, on the other hand, form the entire agreement relating to the subject matter hereof and supersede all proposals, understandings, or discussions, whether written or oral, relating to the subject matter of this Agreement and all past dealing or industry custom. The failure of either party to enforce its rights under this Agreement at any time for any period shall not be construed as a waiver of such rights. ES may amend or modify this Agreement from time to time and will use reasonable efforts to give You notice of any material changes that may negatively affect Your use of the Licensed Models through SageMaker, through Forge or through another means made available to You. No other changes, modifications or waivers to this Agreement will be effective unless in writing and signed by both parties.
+
+‍
+
+Term and Termination.
+The term of this Agreement will commence upon Your acceptance of this Agreement or access to the Licensed Models and will continue in full force and effect until terminated in accordance with the terms and conditions herein. You may terminate Your license to and use of the Licensed Models, as well as this Agreement, at any time. ES may terminate this Agreement if You are in breach of any term or condition of this Agreement or upon expiration or termination of the Industry Model Research Preview Term if You do not sign up for a paid license to the Forge Licensed Models prior to such expiration or termination. Upon termination of this Agreement, You shall delete and cease use of the Licensed Models but You may retain access to and use of the Outputs. All provisions of this Agreement which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers and limitations of liability.
+
+‍
+
+Relationship of Parties.  
+You and ES are independent contractors, and nothing herein shall be deemed to constitute either party as the agent or representative of the other or both parties as joint venturers or partners for any purpose.
+
+‍
+
+Assignment.
+This Agreement and the rights and obligations herein may not be assigned or transferred, in whole or in part, by You without the prior written consent of ES. Any assignment in violation of this provision is void. ES may freely assign or transfer this Agreement, in whole or in part. This Agreement shall be binding upon, and inure to the benefit of, the successors and permitted assigns of the parties.
+
+‍
+
+Governing Law. 
+This Agreement shall be governed by and construed under the Federal Arbitration Act, applicable federal law, and the laws of the State of New York, without regard to conflicts of laws provisions thereof, and without regard to the Uniform Computer Information Transactions Act. All disputes arising under or in connection with this Agreement shall be resolved in accordance with the ES Dispute Resolution Policy available at https://www.evolutionaryscale.ai/policies/dispute-resolution-policy, as may be updated and amended from time to time (the “DRP”), terms of which are incorporated herein by reference. ES’s liability under this Agreement shall be limited as set forth in the DRP and if any conflict arises between this Agreement and the DRP, the terms of the DRP shall govern and control.
+
+‍
+
+Severability.
+If any provision of this Agreement is held to be invalid, illegal or unenforceable, that provision shall be limited or eliminated to the minimum extent necessary so that this Agreement otherwise remains in full force and effect and enforceable.
