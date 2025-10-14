@@ -139,7 +139,7 @@ def main():
         # Split clusters into train/val preserving source ratios
         train_ids, val_ids = two_way_split_by_source(uf, args.train_ratio, sources)
 
-        # Optional similarity filter (only meaningful if sequences exist in both splits)
+        # Optional similarity filter
         if args.similarity_filter and val_ids:
             val_ids = filter_by_similarity(combined_fa, train_ids, val_ids, similarity_threshold=0.41, label="val")
 
