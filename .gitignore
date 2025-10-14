@@ -62,7 +62,6 @@ plots/
 figures/
 *.png
 *.pdf
-*.svg
 
 # OS / Editor
 .DS_Store

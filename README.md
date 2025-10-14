@@ -19,9 +19,9 @@ It is designed to be simple to run and easy to adapt to your data.
 
 ## **Using ppIRIS**
 ### **Colab notebooks**
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lpiochi/ppiris/blob/main/notebooks/ppIRIS_pipeline.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lupiochi/ppiris/blob/main/run_ppIRIS.ipynb)
 
-We recommend that you use one of our colab notebooks by [clicking here](!link) to leverage our pretrained model for predictions between all proteins in a fasta file or between proteins in two fasta files.
+We recommend that you use one of our colab notebooks by [clicking here](!https://colab.research.google.com/github/lupiochi/ppiris/blob/main/run_ppIRIS.ipynb) to leverage our pretrained model for predictions between all proteins in a fasta file or between proteins in two fasta files.
 Given Google Colab's limitations on runtime and memory, we suggest using it for smaller datasets. For larger datasets or more extensive training, we recommend running ppIRIS locally using Docker or Conda as described below.
 
 </br>
