@@ -38,7 +38,6 @@ events.out.tfevents.*
 
 # Model weights / checkpoints (produced by training in [src/ppiris/training_and_inference/train_ppiris.py](src/ppiris/training_and_inference/train_ppiris.py))
 checkpoints/
-*.pt
 *.pth
 *.bin
 *.ckpt
