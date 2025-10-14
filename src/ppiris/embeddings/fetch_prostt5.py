@@ -40,11 +40,14 @@ def _prep(seq: str) -> str:
 
 def _load_prost():
     tok = T5Tokenizer.from_pretrained("Rostlab/ProstT5", do_lower_case=False)
-    model = T5EncoderModel.from_pretrained("Rostlab/ProstT5").to(DEVICE)
-    if DEVICE == "cuda":
-        model.half()
-    else:
-        model.float()
+    dtype = torch.float16 if DEVICE == "cuda" else torch.float32
+    model = T5EncoderModel.from_pretrained(
+        "Rostlab/ProstT5",
+        use_safetensors=True,
+        torch_dtype=dtype,
+        low_cpu_mem_usage=True,
+    ).to(DEVICE)
+
     model.eval()
     return tok, model
 

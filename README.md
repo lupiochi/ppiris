@@ -2,22 +2,27 @@
 
 <p>
 
-**Motivation**: Predicting protein–protein interactions (PPIs) between organisms (e.g., bacteria ↔ human) is important for understanding host–pathogen biology and prioritizing targets. Computing residue‑level features is often slow and requires structures; instead, *ppIRIS* trains on per‑sequence embeddings (ESM‑C and ProstT5) and uses a lightweight Siamese cross‑attention network to score protein pairs.
+**Motivation**: Protein-protein interactions (PPIs) are central to cellular processes and host-pathogen dynamics, yet bacterial interactomes remain poorly mapped, especially for extracellular effectors and cross-species interactions. Experimental approaches provide only partial coverage, while existing computational methods often lack generalizability or are too resource-intensive for proteome-scale application. Here, we introduce ppIRIS (protein-protein Interaction Regression via Iterative Siamese networks), a lightweight deep learning model that integrates evolutionary and structural embeddings to predict PPIs directly from sequence. Trained on curated bacterial datasets, ppIRIS achieves state-of-the-art accuracy across benchmarks while enabling proteome-wide screening in minutes. Applied to Group A Streptococcus (GAS), ppIRIS revealed functional clusters linked to virulence pathways, including nutrient transport, stress response, and metal scavenging. For host-pathogen predictions, ppIRIS recovered 56.2% of known GAS-human plasma interactions with enrichment in complement, coagulation, and protease inhibition pathways. Experimental validation confirmed novel predictions, demonstrating the applicability of ppIRIS for systematic discovery of bacterial and cross-species PPIs.
 
-**What this repo provides**: a compact, end‑to‑end pipeline to (i) prepare datasets, (ii) compute/fuse embeddings, (iii) train the ppIRIS model, and (iv) predict scores across proteomes. It is designed to be simple to run and easy to adapt to your data.
+**What this repo provides**: a compact, end‑to‑end pipeline to (i) prepare datasets, (ii) compute/fuse embeddings, (iii) train the ppIRIS model, and (iv) predict scores across proteomes. 
+
+It is designed to be simple to run and easy to adapt to your data.
 </p>
 
 </br>
 
-**ADD FIGURE HERE**
+<p align="center">
+  <img src="graphAbs.svg" alt="Graphical abstract of ppIRIS" width="75%">
+</p>
 
 </br>
 
 ## **Using ppIRIS**
 ### **Colab notebooks**
-**ADD HERE COLAB NOTEBOOK ICON/LINK**
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lpiochi/ppiris/blob/main/notebooks/ppIRIS_pipeline.ipynb)
 
 We recommend that you use one of our colab notebooks by [clicking here](!link) to leverage our pretrained model for predictions between all proteins in a fasta file or between proteins in two fasta files.
+Given Google Colab's limitations on runtime and memory, we suggest using it for smaller datasets. For larger datasets or more extensive training, we recommend running ppIRIS locally using Docker or Conda as described below.
 
 </br>
 
@@ -299,4 +304,4 @@ The ESM-C embeddings are licensed under the terms described in `ESM-C-LICENSE.tx
 
 ## **Acknowledgements & citation**
 
-If you use this repository, please cite it and the embedding backbones for ESM and ProstT5.  <br>
+ppIRIS was built with ESM. If you use this repository, please cite it and the embedding backbones for ESM and ProstT5.  <br>
