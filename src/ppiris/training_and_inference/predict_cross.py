@@ -56,7 +56,7 @@ def main():
     print(f"Total pairs (after excluding self pairs if intra): {total_pairs}")
 
     model = ppIRIS(input_dim=ESM_PROST_DIM)
-    ckpt = torch.load(args.model, map_location=device)
+    ckpt = torch.load(args.model, map_location=device, weights_only=False)
     state = ckpt.get("model_state_dict", ckpt)
     model.load_state_dict(state)
     model.to(device)
