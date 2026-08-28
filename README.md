@@ -12,7 +12,7 @@ It is designed to be simple to run and easy to adapt to your data.
 </br>
 
 <p align="center">
-  <img src="graphAbs.svg" alt="Graphical abstract of ppIRIS" width="75%">
+  <img src="ppIRIS_logo.jpeg" alt="Graphical abstract of ppIRIS" width="30%">
 </p>
 
 </br>
