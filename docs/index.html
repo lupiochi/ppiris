@@ -47,7 +47,7 @@
       <a class="btn alt" href="https://colab.research.google.com/github/lupiochi/ppiris/blob/main/run_ppIRIS.ipynb">Colab</a>
       <a class="btn alt" href="https://github.com/lupiochi/grampositive-human-ppIRIS">Screen data</a>
     </div>
-    <p class="muted journal">Advanced Science <b>2026</b>; e21310 · open access</p>
+    <p class="muted journal">Advanced Science <b>2026</b>; 13:e21310 · open access</p>
     <div class="hero-anim">
       <video autoplay loop muted playsinline preload="auto" width="1200" height="500"
              poster="assets/ppiris_overview_poster.png"
@@ -70,7 +70,8 @@
       two summaries are compared by a small Siamese head that returns a single interaction score.</p>
       <p>Because the expensive part happens once per <i>protein</i> rather than once per <i>pair</i>, the head can
       then sweep every pair in a proteome. A whole <i>Streptococcus pyogenes</i> M1 proteome is scored in
-      <b>under two minutes</b>, on 1 GB of RAM.</p>
+      <b>under two minutes</b>, and on the published efficiency benchmark inference peaks at
+      <b>1.0 GB</b> of RAM.</p>
       <p style="margin-bottom:0">The model is trained only on intra-species interactions, yet it recovers
       <b>56.2%</b> of a curated panel of known GAS–human plasma interactions, and two prospective AP-MS assays
       confirmed about half of the pairs it nominated.</p>
@@ -81,7 +82,7 @@
       <div class="tile"><div class="big num">1.0<small> GB</small></div>
         <div class="lab">Peak RAM at inference</div><div class="sub">against 20+ GB for the baselines</div></div>
       <div class="tile"><div class="big num">&lt; 2<small> min</small></div>
-        <div class="lab">To score all pairs in the GAS M1 proteome</div><div class="sub">one A100-40GB</div></div>
+        <div class="lab">To score all pairs in the GAS M1 proteome</div><div class="sub">in inference mode</div></div>
       <div class="tile"><div class="big num">56.2<small>%</small></div>
         <div class="lab">Of 112 known GAS–human plasma interactions recovered</div><div class="sub">at a 0.5 threshold, with no cross-species supervision</div></div>
     </div>
@@ -227,8 +228,9 @@
         <code>&lt;AA2Fold&gt;</code> token pooling for bacterial proteins, mean pooling for human ones — and then
         <b>unified at inference</b>, so host and pathogen are finally scored in one space.</p>
         <p style="margin-bottom:0">With uniform pooling the model collapses to an over-conservative state and
-        recovers 26 of 111 verified interactions. With the mismatch it recovers 63, a ~2.4-fold
-        improvement (Mann–Whitney U, <i>p</i> &lt; 0.001).</p>
+        recovers 26 of the 111 verified interactions scored in that ablation. With the mismatch it
+        recovers 63 — a ~2.4-fold improvement, and the verified scores shift significantly to the right
+        (Mann–Whitney U, <i>p</i> &lt; 0.001).</p>
       </div>
     </div>
     <div class="grid2" style="margin-top:18px">
@@ -374,7 +376,8 @@ pip install -e ppiris</pre>
         one dot each underneath; faded dots fall below 0.5. Training both species with the
         same ProstT5 pooling leaves the model unable to separate verified pairs from background; mismatching
         the poolings during training and unifying them at inference right-shifts the verified distribution
-        (<i>p</i> &lt; 0.001).</p>
+        (<i>p</i> &lt; 0.001). The ablation scores 111 of the panel’s 112 verified pairs, so its counts
+        are out of 111.</p>
         <div id="tvPool"></div>
         <div class="note">A t-SNE of the embeddings shows why: with mismatched poolings, bacterial
         (<code>&lt;AA2Fold&gt;</code>) and human (mean-pooled) proteins sit in distinct clusters during training,
@@ -513,6 +516,7 @@ pip install -e ppiris</pre>
   author  = {Piochi, Luiz Felipe and Tang, Di and Malmstr{\"o}m, Johan and Karami, Yasaman and Khakzad, Hamed},
   journal = {Advanced Science},
   year    = {2026},
+  volume  = {13},
   pages   = {e21310},
   doi     = {10.1002/advs.202521310}
 }</pre>
