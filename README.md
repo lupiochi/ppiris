@@ -12,7 +12,8 @@ It is designed to be simple to run and easy to adapt to your data.
 </br>
 
 <p align="center">
-  <img src="ppIRIS_logo.jpeg" alt="Graphical abstract of ppIRIS" width="30%">
+  <img src="docs/assets/ppiris_overview.gif" width="88%"
+       alt="ppIRIS scores every possible pair in a proteome and returns a shortlist of candidate interactions for experimental validation">
 </p>
 
 </br>

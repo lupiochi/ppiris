@@ -46,6 +46,8 @@ checkpoints/
 # Temporary data outputs (from split / data IO utilities such as [src/ppiris/splits/create_splits.py](src/ppiris/splits/create_splits.py) and [src/ppiris/training_and_inference/data_io.py](src/ppiris/training_and_inference/data_io.py))
 data/
 datasets/
+# ...but the project page keeps its data file
+!docs/data/
 tmp/
 temp/
 *.tmp
