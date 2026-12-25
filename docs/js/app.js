@@ -139,7 +139,7 @@
     // one hover band per group: every model's value for that species
     o.groups.forEach(function (gname, i) {
       var r = S("rect", { x: x(i) - step / 2, y: 0, width: step, height: f.ih, fill: "transparent" }, f.g);
-      var html = "<b><i>" + esc(gname) + "</i></b> · " + esc(o.title) + "<br>" +
+      var html = "<b><i>" + esc(gname) + "</i></b>, " + esc(o.title) + "<br>" +
         o.series.slice().sort(function (a, b) { return b.values[i] - a.values[i]; }).map(function (s) {
           return (s.hi ? "<b>" : "") + esc(s.name) + " " + s.values[i].toFixed(3) + (s.hi ? "</b>" : "");
         }).join("<br>");
@@ -257,7 +257,7 @@
           S("line", { x1: x(0), x2: x(dv), y1: yy, y2: yy, stroke: en[1], "stroke-width": 2 }, f.g);
           S("circle", { cx: x(dv), cy: yy, r: 4.5, fill: en[1], stroke: cv("--surface"), "stroke-width": 2 }, f.g);
           var hit = S("line", { x1: x(0), x2: x(dv) - 8, y1: yy, y2: yy, stroke: "transparent", "stroke-width": 11 }, f.g);
-          hoverable(hit, "<b>" + esc(en[0]) + "</b><br><i>" + esc(sp) + "</i> · " + mt[1] + "<br>" +
+          hoverable(hit, "<b>" + esc(en[0]) + "</b><br><i>" + esc(sp) + "</i>, " + mt[1] + "<br>" +
             v.toFixed(3) + " against ppIRIS " + ref.toFixed(3) + " (−" + Math.abs(dv).toFixed(3) + ")");
           if (dv < worst.dv) worst = { dv: dv, x: x(dv), y: yy };
         });
@@ -312,8 +312,8 @@
       var c10 = S("circle", { cx: bx, cy: by, r: 5, fill: cv("--surface"), stroke: lineCol, "stroke-width": 2 }, f.g);
       var c5 = S("circle", { cx: ax, cy: ay, r: hi ? 6 : 5.5, fill: st[1], stroke: hi ? ring() : cv("--surface"),
         "stroke-width": hi ? 1.25 : 2 }, f.g);
-      hoverable(c5, "<b>" + esc(st[0]) + "</b> · trained at 5:1<br>precision " + a[pi].toFixed(3) + "<br>recall " + a[ri].toFixed(3));
-      hoverable(c10, "<b>" + esc(st[0]) + "</b> · trained at 10:1<br>precision " + b[pi].toFixed(3) + "<br>recall " + b[ri].toFixed(3));
+      hoverable(c5, "<b>" + esc(st[0]) + "</b>, trained at 5:1<br>precision " + a[pi].toFixed(3) + "<br>recall " + a[ri].toFixed(3));
+      hoverable(c10, "<b>" + esc(st[0]) + "</b>, trained at 10:1<br>precision " + b[pi].toFixed(3) + "<br>recall " + b[ri].toFixed(3));
       T(f.g, ax + st[2], ay + st[3], st[0] === "Combined" ? "ESM-C + ProstT5" : st[0],
         { "text-anchor": st[4], "class": hi ? "lab" : "" });
     });
@@ -362,15 +362,15 @@
       });
       var left = g.x > f.iw * 0.6, tx = g.x + (left ? -13 : 13), anchor = left ? "end" : "start";
       var room = left ? g.x - 13 : f.iw - g.x - 13;
-      var name = g.rows.map(function (r) { return r[0]; }).join(" · ");
-      var vals = g.rows.map(function (r) { return r[6].toLocaleString(); }).join(" / ") + " pairs/s · " +
+      var name = g.rows.map(function (r) { return r[0]; }).join(", ");
+      var vals = g.rows.map(function (r) { return r[6].toLocaleString(); }).join(" / ") + " pairs/s, " +
         g.rows.map(function (r) { return r[4].toFixed(1); }).join(" / ") + " GB";
       var two = vals.length * 6.3 < room;
       T(f.g, tx, g.y + (two ? -3 : 4), name, { "text-anchor": anchor, "class": hi ? "lab" : "" });
       if (two) T(f.g, tx, g.y + 12, vals, { "text-anchor": anchor });
       var hit = S("circle", { cx: g.x, cy: g.y, r: 15, fill: "transparent" }, f.g);
       hoverable(hit, g.rows.map(function (r) {
-        return "<b>" + esc(r[0]) + "</b><br>" + r[6].toLocaleString() + " pairs/s · " + r[4].toFixed(1) + " GB RAM · " +
+        return "<b>" + esc(r[0]) + "</b><br>" + r[6].toLocaleString() + " pairs/s, " + r[4].toFixed(1) + " GB RAM, " +
           r[5].toFixed(1) + " GB VRAM";
       }).join("<br>"));
     });
@@ -574,7 +574,7 @@
       return '<div style="margin-bottom:16px"><div style="font-weight:650">' + esc(a.name) +
         ' — <span class="hl">precision ' + a.precision.toFixed(2) + "</span></div>" +
         '<div style="font-size:14.5px;color:var(--ink2)">' + esc(a.bait) + "</div>" +
-        '<div class="muted" style="font-size:13.5px">Prey space: ' + esc(a.prey) + " · " + esc(a.n) + "</div></div>";
+        '<div class="muted" style="font-size:13.5px">Prey space: ' + esc(a.prey) + "; " + esc(a.n) + "</div></div>";
     }).join("");
 
     $("tbStrat").innerHTML =
@@ -603,7 +603,7 @@
   }
   function trim(t, n) { return t.length > n ? t.slice(0, n - 1).replace(/[\s,;-]+$/, "") + "…" : t; }
   function vfLabel(v) { return v[3] || trim(v[2] || v[0], 34); }
-  function vfSub(v) { var full = v[2] || ""; return full && full !== vfLabel(v) ? v[0] + " · " + full : v[0]; }
+  function vfSub(v) { var full = v[2] || ""; return full && full !== vfLabel(v) ? v[0] + ", " + full : v[0]; }
 
   function buildPicker() {
     var all = [];
@@ -708,7 +708,7 @@
       }).join("") + "</tbody>";
     var extra = ex.vf !== null ? " for " + vfLabel(D.vf[ex.vf]) : (ex.q ? ' matching "' + esc(ex.q) + '"' : "");
     $("pairMatch").innerHTML = "<b>" + rows.length + "</b> of the top " + s.top.length +
-      " pairs shown" + extra + (rows.length > 250 ? " · first 250 listed" : "");
+      " pairs shown" + extra + (rows.length > 250 ? ", first 250 listed" : "");
   }
 
   function drawVfList() {

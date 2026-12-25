@@ -95,9 +95,6 @@ img { max-width: 100%; }
 
 /* ── hero ────────────────────────────────────────────────────────── */
 .hero { padding: 44px 0 8px; text-align: center; }
-.wordmark { font-size: clamp(46px, 8vw, 80px); font-weight: 600; letter-spacing: .01em; line-height: 1; margin: 0 0 8px; color: var(--ink); }
-.acronym { color: var(--ink2); font-size: 17px; letter-spacing: .02em; margin: 0 0 30px; }
-.acronym b { color: var(--accent); font-weight: 700; }
 .hero-anim {
   max-width: 960px; margin: 26px auto 14px; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
   border: 1px solid var(--line); overflow: hidden; line-height: 0;

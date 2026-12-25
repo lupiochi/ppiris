@@ -17,8 +17,8 @@ It is designed to be simple to run and easy to adapt to your data.
 </p>
 
 <p align="center">
-  <b><a href="https://luizpiochi.com/ppiris/">Project page</a></b> ·
-  <a href="https://doi.org/10.1002/advs.202521310">Paper</a> ·
+  <b><a href="https://luizpiochi.com/ppiris/">Project page</a></b> |
+  <a href="https://doi.org/10.1002/advs.202521310">Paper</a> |
   <a href="https://github.com/lupiochi/grampositive-human-ppIRIS">Screen data</a>
 </p>
 
