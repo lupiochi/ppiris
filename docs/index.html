@@ -14,11 +14,11 @@
   <div class="wrap">
     <a class="brand" href="#top">ppIRIS</a>
     <div class="nav-links" id="navLinks">
+      <a href="#quickstart">Quickstart</a>
       <a href="#overview">Overview</a>
+      <a href="#model">Model</a>
       <a href="#benchmarks">Accuracy</a>
       <a href="#speed">Cost</a>
-      <a href="#model">Model</a>
-      <a href="#run">Run it</a>
       <a href="#gas">Case study</a>
       <a href="#cross">Host–pathogen</a>
       <a href="#explorer">Explore</a>
@@ -39,10 +39,12 @@
       <sup>2</sup> Division of Infection Medicine, Lund University, Sweden;
       <sup>3</sup> SciLifeLab, Structural Proteomics Unit Sweden, Lund University
     </p>
+    <p class="affil">Correspondence: Hamed Khakzad</p>
     <div class="buttons">
       <a class="btn" href="https://doi.org/10.1002/advs.202521310">Paper</a>
       <a class="btn alt" href="https://github.com/lupiochi/ppiris">Code</a>
       <a class="btn alt" href="https://colab.research.google.com/github/lupiochi/ppiris/blob/main/run_ppIRIS.ipynb">Colab</a>
+      <a class="btn alt" href="#quickstart">Quickstart</a>
     </div>
     <p class="muted journal">Advanced Science <b>2026</b>; 13:e21310, open access</p>
     <div class="hero-anim">
@@ -56,222 +58,39 @@
   </div>
 </header>
 
-<!-- ── overview ──────────────────────────────────────────────────── -->
-<section id="overview">
+<!-- ── quickstart ────────────────────────────────────────────────── -->
+<section id="quickstart" class="band">
   <div class="wrap">
     <div class="rule"></div>
-    <h2>One score per pair, fast enough to ask about every pair</h2>
-    <div class="card tldr">
-      <p style="margin-top:0">Two protein sequences go in. Each is summarised once by a protein language model
-      pair — <b>ESM-C 300M</b> for evolutionary context and <b>ProstT5</b>’s 3Di track for coarse structure — and the
-      two summaries are compared by a small Siamese head that returns a single interaction score.</p>
-      <p>Because the expensive part happens once per <i>protein</i> rather than once per <i>pair</i>, the head can
-      then sweep every pair in a proteome. A whole <i>Streptococcus pyogenes</i> M1 proteome is scored in
-      <b>under two minutes</b>, and on the published efficiency benchmark inference peaks at
-      <b>1.0 GB</b> of RAM.</p>
-      <p style="margin-bottom:0">The model is trained only on intra-species interactions, yet it recovers
-      <b>56.2%</b> of a curated panel of known GAS–human plasma interactions, and two prospective AP-MS assays
-      confirmed about half of the pairs it nominated.</p>
-    </div>
-    <div class="tiles">
-      <div class="tile"><div class="big num">2,169<small> pairs/s</small></div>
-        <div class="lab">Inference throughput</div><div class="sub">≈10× D-SCRIPT and Topsy-Turvy on the same task</div></div>
-      <div class="tile"><div class="big num">1.0<small> GB</small></div>
-        <div class="lab">Peak RAM at inference</div><div class="sub">against 20+ GB for the baselines</div></div>
-      <div class="tile"><div class="big num">&lt; 2<small> min</small></div>
-        <div class="lab">To score all pairs in the GAS M1 proteome</div><div class="sub">in inference mode</div></div>
-      <div class="tile"><div class="big num">56.2<small>%</small></div>
-        <div class="lab">Of 112 known GAS–human plasma interactions recovered</div><div class="sub">at a 0.5 threshold, with no cross-species supervision</div></div>
-    </div>
-    <div class="jump">
-      <a href="#benchmarks">How accurate</a>
-      <a href="#speed">How cheap</a>
-      <a href="#model">How it is built</a>
-      <a href="#explorer">Explore 30 screens</a>
-    </div>
-  </div>
-</section>
+    <h2>Quickstart</h2>
+    <p class="lead">Four commands and a pretrained checkpoint that ships in the tree. The inputs are FASTA, the
+    intermediates are HDF5, the output is a CSV of scored pairs. Nothing needs a structure file, an MSA or a
+    database lookup. Torch 2.8 and Python 3.12; a CPU will score pairs, the embedding step is the part that
+    wants a GPU.</p>
 
-<!-- ── benchmarks ────────────────────────────────────────────────── -->
-<section id="benchmarks" class="band">
-  <div class="wrap">
-    <div class="rule"></div>
-    <h2>Does it predict well?</h2>
-    <p class="lead">Published numbers only: the D-SCRIPT multi-species splits with baseline values as reported
-    in the Topsy-Turvy and TUnA papers, and the Bernett et al. human gold-standard set run under the
-    Reim et al. protocol. Every metric is at a 0.5 decision threshold.</p>
-
-    <div class="card widget">
-      <div class="widget-head">
-        <div class="grow"><h3 style="margin:0">D-SCRIPT species splits</h3>
-          <span class="muted" style="font-size:13.5px">ppIRIS against four sequence-only predictors</span></div>
-      </div>
-      <div class="pair">
-        <div class="chart" id="chSpAuroc"></div>
-        <div class="chart" id="chSpAupr"></div>
-      </div>
-      <p class="caption">Each line joins one model’s four test sets; the species are separate benchmarks, not
-      points on a scale. AUPR is the more informative of the two under class imbalance, and it is where the gap
-      is widest: <b>+0.070 AUPR</b> over the best prior model on <i>E. coli</i> and <b>+0.055</b> on
-      <i>S. cerevisiae</i>. Consistency across four phylogenetically diverse species suggests the architecture
-      is picking up interaction-relevant invariants rather than lineage-specific sequence artefacts.</p>
-      <div id="tvSpecies"></div>
-    </div>
-
-    <div class="grid2" style="margin-top:18px">
-      <div class="card widget">
-        <div class="widget-head">
-          <div class="grow"><h3 style="margin:0">Human gold standard</h3>
-            <span class="muted" style="font-size:13.5px">Bernett et al. set, Reim et al. protocol</span></div>
-        </div>
-        <div class="heatbox" id="chBernett"></div>
-        <p class="caption">Shading runs from the lowest to the highest value within each column; the best value
-        in a column is in bold. This is a deliberately hard, leakage-controlled set on which the whole field sits near
-        0.6. ppIRIS takes the highest accuracy, precision and F1; <b>Richoux-ESM-2 has better recall</b>
-        (0.654 vs 0.620).</p>
-      </div>
-      <div class="card widget">
-        <div class="widget-head">
-          <div class="grow"><h3 style="margin:0">Is it just a bigger encoder?</h3>
-            <span class="muted" style="font-size:13.5px">Same splits, single large pLM instead of the fusion</span></div>
-        </div>
-        <div class="chart" id="chBigEnc"></div>
-        <div class="legend" id="lgBigEnc" style="margin-top:10px"></div>
-        <p class="caption">No. Every point sits to the left of the ppIRIS line. ESM-2 3B and the structure-aware
-        SaProt 1.3B_AF2 are both an order of magnitude larger, and neither beats the ESM-C + ProstT5 pair on
-        these splits.</p>
-        <div id="tvBigEnc"></div>
-      </div>
-    </div>
-
-    <div class="card widget" style="margin-top:18px">
-      <div class="widget-head"><div class="grow"><h3 style="margin:0">Does training across 794 taxa wash out lineage-specific signal?</h3></div></div>
-      <div class="tablebox" style="max-height:none"><table class="data" id="tbStrat"></table></div>
-      <p class="caption">On a held-out bacterial set split by COG assignment, AUROC stays above 0.94 for both
-      subsets. AUPR is well below the aggregate numbers above, which reflects how much harder this stratified
-      setting is; with <b>only 82 species-specific interactions</b>, the apparent difference between the two
-      subsets should not be over-read.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ── speed ────────────────────────────────────────────────────── -->
-<section id="speed">
-  <div class="wrap">
-    <div class="rule"></div>
-    <h2>Does it run cheaply?</h2>
-    <p class="lead">The accuracy above is table stakes; the engineering result is the cost per pair. Embedding
-    is paid once per protein, so the only thing that scales with the number of pairs is the scoring head.</p>
     <div class="grid2">
-      <div class="card widget">
-        <div class="widget-head"><div class="grow"><h3 style="margin:0">Cost</h3>
-          <span class="muted" style="font-size:13.5px">10,000 pairs from 100 <i>E. coli</i> sequences, one A100-40GB</span></div></div>
-        <div class="chart" id="chSpeed"></div>
-        <div class="chart" id="chTime" style="margin-top:14px"></div>
-        <div class="legend" id="lgTime" style="margin-top:8px"></div>
-        <p class="caption">Above, throughput against memory, both on log scales. Below, where the seconds go.
-        Embedding time is similar for all four methods — it is the same pLM work. The
-        difference is in the scoring head: <b>4.6 s against 43–86 s</b> for the same 10,000 pairs, at 1.0 GB
-        instead of 20 GB. That is the margin that makes an all-against-all proteome scan practical.</p>
-        <div id="tvCost"></div>
+      <div class="card">
+        <h3 class="tint"><span class="stepn">1</span> Install</h3>
+        <pre class="code">conda create -n ppiris -c conda-forge \
+  -c bioconda python=3.12 mmseqs2 -y
+conda activate ppiris
+pip install -e ppiris</pre>
+        <p class="caption" style="margin-bottom:0">Or build the included Dockerfile against the CUDA wheels
+        that match your driver; the container exposes the same four commands.</p>
       </div>
       <div class="card">
-        <h3 class="tint">Why it is cheap</h3>
-        <ul>
-          <li><b>Attention after pooling, not before.</b> Each protein becomes one vector before the two are
-          compared, so a pair costs a few matrix products instead of a residue-by-residue map that grows with
-          the product of the two lengths.</li>
-          <li><b>Embeddings are reused.</b> For <i>n</i> proteins you pay <i>n</i> forward passes through the
-          language models and then score <i>n</i>(<i>n</i>−1)/2 pairs from the cache.</li>
-          <li><b>The head is small.</b> Peak memory stays at 1.0 GB, so an all-against-all run fits on one
-          GPU — and the batch size is set by the head, not by the longest sequence.</li>
-        </ul>
-        <p class="caption" style="margin-bottom:0">The trade is explicit: giving up residue-level contact
-        information is what buys the throughput. ppIRIS answers <i>which pairs</i>, not <i>which residues</i>.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── model ─────────────────────────────────────────────────────── -->
-<section id="model" class="band">
-  <div class="wrap">
-    <div class="rule"></div>
-    <h2>How the model is put together</h2>
-    <p class="lead">Four stages. The first is paid once per protein, the rest are cheap enough to repeat for every pair you care about. Each design choice below is followed by the ablation that justifies it.</p>
-    <div class="grid3" style="margin-bottom:18px">
-      <div class="card step"><span class="n">1</span><h3>Embed</h3>
-        <p>Each sequence is passed through <b>ESM-C 300M</b> (attention-pooled) and <b>ProstT5</b>’s 3Di track.
-        The two vectors are concatenated into one 1,984-dimensional per-protein embedding. No structure file,
-        no MSA.</p></div>
-      <div class="card step"><span class="n">2</span><h3>Encode</h3>
-        <p>Both halves of a pair go through the <b>same</b> two-block MLP encoder, so the two branches are
-        forced into a shared space rather than learning one representation per partner.</p></div>
-      <div class="card step"><span class="n">3</span><h3>Mix</h3>
-        <p>A two-head attention layer lets each encoded protein attend to its partner. Six vectors are then
-        concatenated: the two encodings, the two cross-attended outputs, their absolute difference and their
-        element-wise product.</p></div>
-    </div>
-    <div class="grid2">
-      <div class="card step"><span class="n">4</span><h3>Score</h3>
-        <p>A combiner MLP ending in a spectrally-normalised linear unit returns one logit, squashed to an
-        interaction probability between 0 and 1. Attention sits <i>after</i> pooling, which gives up
-        residue-level contact information in exchange for avoiding a quadratic residue-by-residue map —
-        that trade is what makes a proteome scan affordable.</p></div>
-      <div class="card">
-        <h3 class="tint">The cross-species trick</h3>
-        <p>Nothing in training is a host–pathogen pair. To stop the model from reading the species off the
-        representation, the two ProstT5 poolings are <b>deliberately mismatched during training</b> —
-        <code>&lt;AA2Fold&gt;</code> token pooling for bacterial proteins, mean pooling for human ones — and then
-        <b>unified at inference</b>, so host and pathogen are finally scored in one space.</p>
-        <p style="margin-bottom:0">With uniform pooling the model collapses to an over-conservative state and
-        recovers 26 of the 111 verified interactions scored in that ablation. With the mismatch it
-        recovers 63 — a ~2.4-fold improvement, and the verified scores shift significantly to the right
-        (Mann–Whitney U, <i>p</i> &lt; 0.001).</p>
-      </div>
-    </div>
-    <div class="grid2" style="margin-top:18px">
-      <div class="card widget">
-        <div class="widget-head"><div class="grow"><h3 style="margin:0">What each embedding contributes</h3>
-          <span class="muted" style="font-size:13.5px">Gram-positive set, 40% identity clustering</span></div></div>
-        <div class="chart" id="chEmb"></div>
-        <div class="legend" id="lgEmb" style="margin-top:10px"></div>
-        <p class="caption">Up and to the right is better; the grey curves are lines of equal F1. ESM-C alone
-        gives the highest precision (0.714). Adding ProstT5 3Di trades a little precision for a lot of recall
-        (0.619 → 0.681), lifting F1 and MCC — so the structural track is complementary, not redundant.
-        <b>ProstT5 alone is much weaker</b>, and each arrow shows the more aggressive 10:1 negative ratio
-        pulling recall down in every configuration.</p>
-        <div id="tvEmb"></div>
-      </div>
-      <div class="card">
-        <h3 class="tint">Reading the ablation</h3>
-        <p>The two tracks are complementary rather than redundant: the evolutionary track is the more precise
-        of the two on its own, and adding the structural track buys recall. Neither alone matches the pair.</p>
-        <p style="margin-bottom:0">The negative-sampling ratio is the other lever. Training at 10:1 instead of
-        5:1 pushes the model towards caution and costs recall in every configuration, which is the wrong
-        trade when the output is a shortlist to test.</p>
+        <h3 class="tint"><span class="stepn">2</span> Predict with the released model</h3>
+        <pre class="code">ppiris-predict-cross \
+  --fasta_a proteins_a.fa \
+  --embeddings_a fused_a.h5 \
+  --model pretrained/ppIRIS_pretrained.pt \
+  --out_csv predictions.csv</pre>
+        <p class="caption" style="margin-bottom:0">Self-pairs are excluded. Add <code>--fasta_b</code> and
+        <code>--embeddings_b</code> to score one set against another instead.</p>
       </div>
     </div>
 
-    <div class="card widget" style="margin-top:18px">
-      <div class="widget-head"><div class="grow"><h3 style="margin:0">Where the training data comes from</h3></div></div>
-      <div class="kv" id="trainKV"></div>
-      <p class="caption">Interactions were filtered to STRING experimental score &gt; 600 and combined score &gt; 990.
-      Sequences were clustered with MMseqs2 at 40% identity before splitting, and any validation protein with
-      &gt; 40% similarity to a training protein was removed, so the splits do not share homologues.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ── run ──────────────────────────────────────────────────────── -->
-<section id="run">
-  <div class="wrap">
-    <div class="rule"></div>
-    <h2>Running it yourself</h2>
-    <p class="lead">The repository is a four-command pipeline with a pretrained checkpoint in the tree. Nothing
-    in it needs a structure file, an MSA or a database lookup — the inputs are FASTA, the intermediates are
-    HDF5, and the output is a CSV of scored pairs.</p>
-
+    <h4 class="subhead">The whole pipeline</h4>
     <div class="pipeline">
       <div class="pstep"><code>ppiris-fetch-embeddings</code><span>Embeds each sequence with both language
         models and writes one fused HDF5 (D = 1,984).</span></div>
@@ -283,37 +102,11 @@
         and writes a CSV of probabilities.</span></div>
     </div>
 
-    <div class="grid3" style="margin-top:18px">
-      <div class="card">
-        <h3 class="tint">Predict with the released model</h3>
-        <pre class="code">ppiris-predict-cross \
-  --fasta_a proteins_a.fa \
-  --embeddings_a fused_a.h5 \
-  --model pretrained/ppIRIS_pretrained.pt \
-  --out_csv predictions.csv</pre>
-        <p class="caption" style="margin-bottom:0">Self-pairs are excluded. Add <code>--fasta_b</code> and
-        <code>--embeddings_b</code> to score one set against another instead.</p>
-      </div>
-      <div class="card">
-        <h3 class="tint">Install</h3>
-        <pre class="code">conda create -n ppiris -c conda-forge \
-  -c bioconda python=3.12 mmseqs2 -y
-conda activate ppiris
-pip install -e ppiris</pre>
-        <p class="caption" style="margin-bottom:0">Or build the included Dockerfile against the CUDA wheels
-        that match your driver; the container exposes the same four commands.</p>
-      </div>
-      <div class="card">
-        <h3 class="tint">What ships with it</h3>
-        <div class="kv" style="margin-bottom:12px">
-          <span><b>30 MB</b> pretrained checkpoint</span>
-          <span><b>10</b> test modules</span>
-          <span><b>Colab</b> notebook</span>
-          <span><b>Docker</b> + Conda</span>
-        </div>
-        <p class="caption" style="margin-bottom:0">Torch 2.8, Python 3.12. CPU works for scoring; the embedding
-        step is the part that wants a GPU. Training resumes from a checkpoint with <code>--resume</code>.</p>
-      </div>
+    <div class="kv" style="margin-top:16px">
+      <span><b>30 MB</b> pretrained checkpoint</span>
+      <span><b>10</b> test modules</span>
+      <span><b>Colab</b> notebook</span>
+      <span><b>Docker</b> + Conda</span>
     </div>
     <p class="muted" style="font-size:14px;margin-top:14px">Full instructions, data formats and the FAQ:
     <a href="https://github.com/lupiochi/ppiris">github.com/lupiochi/ppiris</a>, or
@@ -321,108 +114,363 @@ pip install -e ppiris</pre>
   </div>
 </section>
 
-<!-- ── GAS ───────────────────────────────────────────────────────── -->
-<section id="gas">
+<!-- ── overview ──────────────────────────────────────────────────── -->
+<section id="overview">
   <div class="wrap">
     <div class="rule"></div>
-    <h2>Case study: one pathogen proteome, every pair</h2>
-    <p class="lead">All intra-proteomic pairs of <i>S. pyogenes</i> serotype M1 (UniProt UP000000750), scored in
-    inference mode in under two minutes. Most of this proteome is under 500 residues and uncharacterised in
-    UniProt, with no structure and no annotated function.</p>
-    <div class="grid2">
-      <div class="card widget">
-        <div class="widget-head"><div class="grow"><h3 style="margin:0">Molecular function of the top 3,000 pairs</h3>
-          <span class="muted" style="font-size:13.5px">after removing ribosomal proteins; DeepGO2 terms</span></div></div>
-        <div class="chart" id="chGO"></div>
-        <p class="caption">Tile area is the number of proteins assigned each term; tiles too small for a name show the count, and the table below names them all. Ribosomal proteins and metabolic enzymes dominate the known positives, as expected for
-        conserved complexes, so they were excluded before re-ranking. What is left concentrates on transport,
-        metabolism, stress response, proteolysis and gene expression — the clusters the network view resolves
-        are lipid transport and fatty-acid metabolism, phage response, two-component signalling and metal
-        scavenging.</p>
-        <div id="tvGO"></div>
+    <h2>One score per pair, fast enough to ask about every pair</h2>
+    <div class="card tldr">
+      <p style="margin-top:0">Two protein sequences go in. Each is summarised once by a protein language model
+      pair — <b>ESM-C 300M</b> for evolutionary context and <b>ProstT5</b>’s 3Di track for coarse structure — and the
+      two summaries are compared by a small Siamese head that returns a single interaction score. Because the
+      expensive part happens once per <i>protein</i> rather than once per <i>pair</i>, the head can then sweep
+      every pair in a proteome.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="big num">2,169<small> pairs/s</small></div>
+        <div class="lab">Inference throughput</div><div class="sub">≈10× D-SCRIPT and Topsy-Turvy on the same task</div></div>
+      <div class="tile"><div class="big num">1.0<small> GB</small></div>
+        <div class="lab">Peak RAM at inference</div><div class="sub">against 20+ GB for the baselines</div></div>
+      <div class="tile"><div class="big num">&lt; 2<small> min</small></div>
+        <div class="lab">To score all pairs in the GAS M1 proteome</div><div class="sub">in inference mode</div></div>
+      <div class="tile"><div class="big num">56.2<small>%</small></div>
+        <div class="lab">Of 112 known GAS–human plasma interactions recovered</div><div class="sub">at a 0.5 threshold, with no cross-species supervision</div></div>
+    </div>
+
+    <h4 class="subhead">Highlights</h4>
+    <div class="card">
+      <ul class="hl-list">
+        <li><b>State of the art on the public benchmarks.</b> Highest AUROC and AUPR on all four D-SCRIPT
+        species splits, and the highest accuracy, precision and F1 on the Bernett et al. human gold standard.</li>
+        <li><b>An order of magnitude cheaper per pair.</b> 2,169 pairs/s at 1.0 GB of peak RAM, against
+        227–231 pairs/s at more than 20 GB for D-SCRIPT and Topsy-Turvy.</li>
+        <li><b>No structure, no MSA, no database lookup.</b> Two sequences in, one probability out.</li>
+        <li><b>Cross-species without cross-species labels.</b> Trained only on intra-species interactions, it
+        recovers 56.2% of a curated panel of 112 known GAS–human plasma interactions.</li>
+        <li><b>Confirmed prospectively.</b> Two AP-MS assays supported 53% and 50% of the pairs it nominated,
+        against very large underlying search spaces.</li>
+      </ul>
+    </div>
+
+    <div class="jump">
+      <a href="#model">How it works <span class="arr">↓</span></a>
+      <a href="#benchmarks">Benchmarks <span class="arr">↓</span></a>
+      <a href="#gas">Case study <span class="arr">↓</span></a>
+      <a href="#explorer">Explore 30 screens <span class="arr">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ── 1. the model ──────────────────────────────────────────────── -->
+<section id="model" class="band">
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2><span class="secnum">1</span> The ppIRIS model</h2>
+
+    <div class="card tldr" style="font-size:16.5px">
+      <p class="eyebrow" style="margin-bottom:8px">Abstract</p>
+      <p style="margin:0">Protein–protein interactions (PPIs) are central to cellular processes and host-pathogen
+      dynamics across all domains of life, yet comprehensive interactome mapping remains challenging at the
+      proteome scale. Experimental approaches provide only partial coverage, while existing computational
+      methods often lack generalizability across species or are too resource-intensive for large-scale
+      screening. Here, we introduce ppIRIS (<b>p</b>rotein–<b>p</b>rotein <b>I</b>nteraction <b>R</b>egression
+      via <b>I</b>terative <b>S</b>iamese networks), a lightweight deep learning framework that integrates
+      evolutionary and structural embeddings to predict PPIs directly from sequence. Evaluated on multi-species
+      benchmarks, ppIRIS achieves state-of-the-art accuracy while enabling proteome-wide screening in minutes.
+      Trained on curated bacterial datasets and applied to the Group A Streptococcus (GAS) proteome, ppIRIS
+      identified functional clusters associated with virulence pathways, such as nutrient transport, stress
+      response, and metal scavenging. Extending to cross-species prediction, ppIRIS recovered 56.2% of known
+      GAS-human plasma interactions with enrichment in complement, coagulation, and protease inhibition
+      pathways. Experimental validation confirmed novel predictions, demonstrating the applicability of ppIRIS
+      for systematic discovery of bacterial and cross-species PPIs.</p>
+    </div>
+
+    <div class="subsec">
+      <h3>How it is put together</h3>
+      <p class="lead">Four stages. The first is paid once per protein, the rest are cheap enough to repeat for
+      every pair you care about.</p>
+      <div class="grid3" style="margin-bottom:18px">
+        <div class="card step"><span class="n">1</span><h3>Embed</h3>
+          <p>Each sequence is passed through <b>ESM-C 300M</b> (attention-pooled) and <b>ProstT5</b>’s 3Di track.
+          The two vectors are concatenated into one 1,984-dimensional per-protein embedding. No structure file,
+          no MSA.</p></div>
+        <div class="card step"><span class="n">2</span><h3>Encode</h3>
+          <p>Both halves of a pair go through the <b>same</b> two-block MLP encoder, so the two branches are
+          forced into a shared space rather than learning one representation per partner.</p></div>
+        <div class="card step"><span class="n">3</span><h3>Mix</h3>
+          <p>A two-head attention layer lets each encoded protein attend to its partner. Six vectors are then
+          concatenated: the two encodings, the two cross-attended outputs, their absolute difference and their
+          element-wise product.</p></div>
       </div>
-      <div class="card">
-        <h3 class="tint">What the scan returns</h3>
-        <div class="kv" id="gasKV" style="margin-bottom:14px"></div>
-        <p>Over <b>95%</b> of the retained top 3,000 pairs — involving 902 unique proteins — are not annotated in
-        STRING, so they are putatively novel. Scores are right-shifted for the 128 known pairs
-        (mean ≈ 0.75) relative to the novel ones (mean ≈ 0.60), so the model is more confident where it is
-        recovering something already recorded.</p>
-        <p style="margin-bottom:0">The top 150 uncharacterised pairs were modelled with AlphaFold 3. NrdE–NrdF–NrdI
-        (ribonucleotide reductase), AtoA–AtoD (fatty-acid metabolism) and FhuA–FhuG (iron uptake) scored highest.
-        Across all 150 the mean pTM was 0.66 but the mean ipTM only <b>0.34</b> — frequent intrinsic disorder
-        in bacterial proteins and sparse homology coverage both work against AlphaFold here.</p>
+      <div class="grid2">
+        <div class="card step"><span class="n">4</span><h3>Score</h3>
+          <p>A combiner MLP ending in a spectrally-normalised linear unit returns one logit, squashed to an
+          interaction probability between 0 and 1. Attention sits <i>after</i> pooling, which gives up
+          residue-level contact information in exchange for avoiding a quadratic residue-by-residue map —
+          that trade is what makes a proteome scan affordable.</p></div>
+        <div class="card">
+          <h3 class="tint">The cross-species trick</h3>
+          <p>Nothing in training is a host–pathogen pair. To stop the model from reading the species off the
+          representation, the two ProstT5 poolings are <b>deliberately mismatched during training</b> —
+          <code>&lt;AA2Fold&gt;</code> token pooling for bacterial proteins, mean pooling for human ones — and then
+          <b>unified at inference</b>, so host and pathogen are finally scored in one space.</p>
+          <p style="margin-bottom:0">With uniform pooling the model collapses to an over-conservative state and
+          recovers 26 of the 111 verified interactions scored in that ablation. With the mismatch it
+          recovers 63 — a ~2.4-fold improvement, and the verified scores shift significantly to the right
+          (Mann–Whitney U, <i>p</i> &lt; 0.001).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsec">
+      <h3>What each embedding contributes</h3>
+      <div class="grid2">
+        <div class="card widget">
+          <div class="widget-head"><div class="grow"><h3 style="margin:0">Precision against recall</h3>
+            <span class="muted" style="font-size:13.5px">Gram-positive set, 40% identity clustering</span></div></div>
+          <div class="chart" id="chEmb"></div>
+          <div class="legend" id="lgEmb" style="margin-top:10px"></div>
+          <p class="caption">Up and to the right is better; the grey curves are lines of equal F1. ESM-C alone
+          gives the highest precision (0.714). Adding ProstT5 3Di trades a little precision for a lot of recall
+          (0.619 → 0.681), lifting F1 and MCC — so the structural track is complementary, not redundant.
+          <b>ProstT5 alone is much weaker</b>, and each arrow shows the more aggressive 10:1 negative ratio
+          pulling recall down in every configuration.</p>
+          <div id="tvEmb"></div>
+        </div>
+        <div class="card">
+          <h3 class="tint">Reading the ablation</h3>
+          <p>The two tracks are complementary rather than redundant: the evolutionary track is the more precise
+          of the two on its own, and adding the structural track buys recall. Neither alone matches the pair.</p>
+          <p>The negative-sampling ratio is the other lever. Training at 10:1 instead of
+          5:1 pushes the model towards caution and costs recall in every configuration, which is the wrong
+          trade when the output is a shortlist to test.</p>
+          <p style="margin-bottom:0">Replacing the embeddings with random noise of the same distribution
+          collapses discrimination entirely, so the performance comes from the learned representation rather
+          than from the architecture.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsec">
+      <h3>Where the training data comes from</h3>
+      <div class="card widget">
+        <div class="kv" id="trainKV"></div>
+        <p class="caption">Interactions were filtered to STRING experimental score &gt; 600 and combined score &gt; 990.
+        Sequences were clustered with MMseqs2 at 40% identity before splitting, and any validation protein with
+        &gt; 40% similarity to a training protein was removed, so the splits do not share homologues.</p>
+        <div class="note">Negatives are random pairs not documented in STRING, which carries label noise, and
+        the 5:1 and 10:1 ratios used here are far from the roughly 1:1000 signal-to-noise ratio of a real cell.
+        Scores are therefore not calibrated against physiological prevalence.</div>
+      </div>
+    </div>
+
+    <!-- benchmarks -->
+    <div class="subsec" id="benchmarks">
+      <h3>In-silico benchmarks</h3>
+      <p class="lead">Published numbers only: the D-SCRIPT multi-species splits with baseline values as reported
+      in the Topsy-Turvy and TUnA papers, and the Bernett et al. human gold-standard set run under the
+      Reim et al. protocol. Every metric is at a 0.5 decision threshold.</p>
+
+      <div class="card widget">
+        <div class="widget-head">
+          <div class="grow"><h3 style="margin:0">D-SCRIPT species splits</h3>
+            <span class="muted" style="font-size:13.5px">ppIRIS against four sequence-only predictors</span></div>
+        </div>
+        <div class="pair">
+          <div class="chart" id="chSpAuroc"></div>
+          <div class="chart" id="chSpAupr"></div>
+        </div>
+        <p class="caption">Each line joins one model’s four test sets; the species are separate benchmarks, not
+        points on a scale. AUPR is the more informative of the two under class imbalance, and it is where the gap
+        is widest: <b>+0.070 AUPR</b> over the best prior model on <i>E. coli</i> and <b>+0.055</b> on
+        <i>S. cerevisiae</i>. Consistency across four phylogenetically diverse species suggests the architecture
+        is picking up interaction-relevant invariants rather than lineage-specific sequence artefacts.</p>
+        <div id="tvSpecies"></div>
+      </div>
+
+      <div class="grid2" style="margin-top:18px">
+        <div class="card widget">
+          <div class="widget-head">
+            <div class="grow"><h3 style="margin:0">Human gold standard</h3>
+              <span class="muted" style="font-size:13.5px">Bernett et al. set, Reim et al. protocol</span></div>
+          </div>
+          <div class="heatbox" id="chBernett"></div>
+          <p class="caption">Shading runs from the lowest to the highest value within each column; the best value
+          in a column is in bold. This is a deliberately hard, leakage-controlled set on which the whole field sits near
+          0.6. ppIRIS takes the highest accuracy, precision and F1; <b>Richoux-ESM-2 has better recall</b>
+          (0.654 vs 0.620).</p>
+        </div>
+        <div class="card widget">
+          <div class="widget-head">
+            <div class="grow"><h3 style="margin:0">Is it just a bigger encoder?</h3>
+              <span class="muted" style="font-size:13.5px">Same splits, single large pLM instead of the fusion</span></div>
+          </div>
+          <div class="chart" id="chBigEnc"></div>
+          <div class="legend" id="lgBigEnc" style="margin-top:10px"></div>
+          <p class="caption">No. Every point sits to the left of the ppIRIS line. ESM-2 3B and the structure-aware
+          SaProt 1.3B_AF2 are both an order of magnitude larger, and neither beats the ESM-C + ProstT5 pair on
+          these splits.</p>
+          <div id="tvBigEnc"></div>
+        </div>
+      </div>
+
+      <div class="card widget" style="margin-top:18px">
+        <div class="widget-head"><div class="grow"><h3 style="margin:0">Does training across 794 taxa wash out lineage-specific signal?</h3></div></div>
+        <div class="tablebox" style="max-height:none"><table class="data" id="tbStrat"></table></div>
+        <p class="caption">On a held-out bacterial set split by COG assignment, AUROC stays above 0.94 for both
+        subsets. AUPR is well below the aggregate numbers above, which reflects how much harder this stratified
+        setting is; with <b>only 82 species-specific interactions</b>, the apparent difference between the two
+        subsets should not be over-read.</p>
+      </div>
+    </div>
+
+    <!-- cost -->
+    <div class="subsec" id="speed">
+      <h3>What a pair costs</h3>
+      <p class="lead">The accuracy above is table stakes; the engineering result is the cost per pair. Embedding
+      is paid once per protein, so the only thing that scales with the number of pairs is the scoring head.</p>
+      <div class="grid2">
+        <div class="card widget">
+          <div class="widget-head"><div class="grow"><h3 style="margin:0">Throughput, memory and where the seconds go</h3>
+            <span class="muted" style="font-size:13.5px">10,000 pairs from 100 <i>E. coli</i> sequences, one A100-40GB</span></div></div>
+          <div class="chart" id="chSpeed"></div>
+          <div class="chart" id="chTime" style="margin-top:14px"></div>
+          <div class="legend" id="lgTime" style="margin-top:8px"></div>
+          <p class="caption">Above, throughput against memory, both on log scales. Below, where the seconds go.
+          Embedding time is similar for all four methods — it is the same pLM work. The
+          difference is in the scoring head: <b>4.6 s against 43–86 s</b> for the same 10,000 pairs, at 1.0 GB
+          instead of 20 GB. That is the margin that makes an all-against-all proteome scan practical.</p>
+          <div id="tvCost"></div>
+        </div>
+        <div class="card">
+          <h3 class="tint">Why it is cheap</h3>
+          <ul>
+            <li><b>Attention after pooling, not before.</b> Each protein becomes one vector before the two are
+            compared, so a pair costs a few matrix products instead of a residue-by-residue map that grows with
+            the product of the two lengths.</li>
+            <li><b>Embeddings are reused.</b> For <i>n</i> proteins you pay <i>n</i> forward passes through the
+            language models and then score <i>n</i>(<i>n</i>−1)/2 pairs from the cache.</li>
+            <li><b>The head is small.</b> Peak memory stays at 1.0 GB, so an all-against-all run fits on one
+            GPU — and the batch size is set by the head, not by the longest sequence.</li>
+          </ul>
+          <p class="caption" style="margin-bottom:0">The trade is explicit: giving up residue-level contact
+          information is what buys the throughput. ppIRIS answers <i>which pairs</i>, not <i>which residues</i>.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── cross-species ─────────────────────────────────────────────── -->
-<section id="cross" class="band">
+<!-- ── 2. from a proteome to a shortlist ─────────────────────────── -->
+<section id="gas">
   <div class="wrap">
     <div class="rule"></div>
-    <h2>Host–pathogen, without host–pathogen training labels</h2>
-    <p class="lead">The curated evaluation panel is 16 well-characterised GAS M1 virulence factors against 62
-    abundant human plasma proteins: 992 possible pairs, 112 of them with prior AP-MS support.</p>
-    <div class="grid2">
-      <div class="card widget">
-        <div class="widget-head"><div class="grow"><h3 style="margin:0">The pooling mismatch is what makes it work</h3></div></div>
-        <div class="chart" id="chPool"></div>
-        <div class="legend" id="lgPool" style="margin-top:8px"></div>
-        <p class="caption">Score distributions on the curated panel, smoothed, with the verified pairs drawn
-        one dot each underneath; faded dots fall below 0.5. Training both species with the
-        same ProstT5 pooling leaves the model unable to separate verified pairs from background; mismatching
-        the poolings during training and unifying them at inference right-shifts the verified distribution
-        (<i>p</i> &lt; 0.001). The ablation scores 111 of the panel’s 112 verified pairs, so its counts
-        are out of 111.</p>
-        <div id="tvPool"></div>
-        <div class="note">A t-SNE of the embeddings shows why: with mismatched poolings, bacterial
-        (<code>&lt;AA2Fold&gt;</code>) and human (mean-pooled) proteins sit in distinct clusters during training,
-        and the host–pathogen proteins land in a third. Unifying the pooling at inference removes the species
-        cue the model would otherwise have been free to read off the representation.</div>
-      </div>
-      <div class="card">
-        <h3 class="tint">At a 0.5 threshold</h3>
-        <div class="kv" id="crossKV" style="margin-bottom:14px"></div>
-        <p>386 pairs are predicted, 63 of the 112 known interactions are recovered, and the high scorers
-        concentrate on complement, coagulation and protease-inhibition pathways — the families that genuinely
-        engage bacterial virulence factors during immune evasion.</p>
-        <p style="margin-bottom:0"><b>Precision is 0.163 here</b>, which is what an 11.3% positive rate and a
-        pseudo-negative background produce. Recovery is poor for apolipoproteins and negligible for metabolic
-        enzymes, both under-represented in training. Lower cutoffs buy recall and are the right setting when
-        the shortlist feeds an assay.</p>
-        <h4 class="subhead">Stricter cut-offs on the same panel</h4>
-        <div class="heatbox" id="chCutoffs"></div>
-        <p class="caption">Keeping only the top 100, 200 or 300 pairs does not buy precision here: it stays
-        between 0.13 and 0.16 while recall falls. Shading runs from the lowest to the highest value in each
-        column.</p>
+    <h2><span class="secnum">2</span> From a proteome to a shortlist</h2>
+    <p class="lead">All intra-proteomic pairs of <i>S. pyogenes</i> serotype M1 (UniProt UP000000750), scored in
+    inference mode in under two minutes. Most of this proteome is under 500 residues and uncharacterised in
+    UniProt, with no structure and no annotated function.</p>
+
+    <div class="subsec" style="margin-top:0;padding-top:0;border-top:0">
+      <h3>Every pair in one pathogen proteome</h3>
+      <div class="grid2">
+        <div class="card widget">
+          <div class="widget-head"><div class="grow"><h3 style="margin:0">Molecular function of the top 3,000 pairs</h3>
+            <span class="muted" style="font-size:13.5px">after removing ribosomal proteins; DeepGO2 terms</span></div></div>
+          <div class="chart" id="chGO"></div>
+          <p class="caption">Tile area is the number of proteins assigned each term; tiles too small for a name show the count, and the table below names them all. Ribosomal proteins and metabolic enzymes dominate the known positives, as expected for
+          conserved complexes, so they were excluded before re-ranking. What is left concentrates on transport,
+          metabolism, stress response, proteolysis and gene expression — the clusters the network view resolves
+          are lipid transport and fatty-acid metabolism, phage response, two-component signalling and metal
+          scavenging.</p>
+          <div id="tvGO"></div>
+        </div>
+        <div class="card">
+          <h3 class="tint">What the scan returns</h3>
+          <div class="kv" id="gasKV" style="margin-bottom:14px"></div>
+          <p>Over <b>95%</b> of the retained top 3,000 pairs — involving 902 unique proteins — are not annotated in
+          STRING, so they are putatively novel. Scores are right-shifted for the 128 known pairs
+          (mean ≈ 0.75) relative to the novel ones (mean ≈ 0.60), so the model is more confident where it is
+          recovering something already recorded.</p>
+          <p style="margin-bottom:0">The top 150 uncharacterised pairs were modelled with AlphaFold 3. NrdE–NrdF–NrdI
+          (ribonucleotide reductase), AtoA–AtoD (fatty-acid metabolism) and FhuA–FhuG (iron uptake) scored highest.
+          Across all 150 the mean pTM was 0.66 but the mean ipTM only <b>0.34</b> — frequent intrinsic disorder
+          in bacterial proteins and sparse homology coverage both work against AlphaFold here.</p>
+        </div>
       </div>
     </div>
 
-    <div class="grid2" style="margin-top:18px">
-      <div class="card">
-        <h3 class="tint">Prospective AP-MS validation</h3>
-        <div id="apmsBox"></div>
-        <p class="caption" style="margin-top:14px">High-confidence interactions were defined by a MiST score
-        ≥ 0.75. For interactome A the validated edges concentrate on immunoglobulins, complement factors and
-        plasminogen; for interactome B they include known and plausible plasminogen-binding surface adhesins
-        and secreted enzymes, alongside uncharacterised proteins.</p>
+    <div class="subsec" id="cross">
+      <h3>Host–pathogen, without host–pathogen training labels</h3>
+      <p class="lead">The curated evaluation panel is 16 well-characterised GAS M1 virulence factors against 62
+      abundant human plasma proteins: 992 possible pairs, 112 of them with prior AP-MS support.</p>
+      <div class="grid2">
+        <div class="card widget">
+          <div class="widget-head"><div class="grow"><h3 style="margin:0">The pooling mismatch is what makes it work</h3></div></div>
+          <div class="chart" id="chPool"></div>
+          <div class="legend" id="lgPool" style="margin-top:8px"></div>
+          <p class="caption">Score distributions on the curated panel, smoothed, with the verified pairs drawn
+          one dot each underneath; faded dots fall below 0.5. Training both species with the
+          same ProstT5 pooling leaves the model unable to separate verified pairs from background; mismatching
+          the poolings during training and unifying them at inference right-shifts the verified distribution
+          (<i>p</i> &lt; 0.001). The ablation scores 111 of the panel’s 112 verified pairs, so its counts
+          are out of 111.</p>
+          <div id="tvPool"></div>
+          <div class="note">A t-SNE of the embeddings shows why: with mismatched poolings, bacterial
+          (<code>&lt;AA2Fold&gt;</code>) and human (mean-pooled) proteins sit in distinct clusters during training,
+          and the host–pathogen proteins land in a third. Unifying the pooling at inference removes the species
+          cue the model would otherwise have been free to read off the representation.</div>
+        </div>
+        <div class="card">
+          <h3 class="tint">At a 0.5 threshold</h3>
+          <div class="kv" id="crossKV" style="margin-bottom:14px"></div>
+          <p>386 pairs are predicted, 63 of the 112 known interactions are recovered, and the high scorers
+          concentrate on complement, coagulation and protease-inhibition pathways — the families that genuinely
+          engage bacterial virulence factors during immune evasion.</p>
+          <p style="margin-bottom:0"><b>Precision is 0.163 here</b>, which is what an 11.3% positive rate and a
+          pseudo-negative background produce. Recovery is poor for apolipoproteins and negligible for metabolic
+          enzymes, both under-represented in training. Lower cutoffs buy recall and are the right setting when
+          the shortlist feeds an assay.</p>
+          <h4 class="subhead">Stricter cut-offs on the same panel</h4>
+          <div class="heatbox" id="chCutoffs"></div>
+          <p class="caption">Keeping only the top 100, 200 or 300 pairs does not buy precision here: it stays
+          between 0.13 and 0.16 while recall falls. Shading runs from the lowest to the highest value in each
+          column.</p>
+        </div>
       </div>
-      <div class="card widget">
-        <div class="widget-head"><div class="grow"><h3 style="margin:0">Structural follow-up on selected pairs</h3>
-          <span class="muted" style="font-size:13.5px">AlphaFold 3, after dropping any partner ≥ 50% disordered</span></div></div>
-        <div class="tablebox" style="max-height:none"><table class="data" id="tbAF3"></table></div>
-        <p class="caption">These span real biological plausibility, from well-supported (SmeZ–ITGA4, in line with
-        known pathogen–integrin adhesion) to frankly speculative (SmeZ–LRRN1). Note the asymmetry with the
-        validated set: <b>thirty AP-MS-detected interactions with high MiST scores all modelled below ipTM 0.5</b>,
-        so a low AlphaFold score here is not evidence against an interaction.</p>
+    </div>
+
+    <div class="subsec">
+      <h3>Prospective experimental validation</h3>
+      <div class="grid2">
+        <div class="card">
+          <h3 class="tint">Two AP-MS assays</h3>
+          <div id="apmsBox"></div>
+          <p class="caption" style="margin-top:14px">High-confidence interactions were defined by a MiST score
+          ≥ 0.75. For interactome A the validated edges concentrate on immunoglobulins, complement factors and
+          plasminogen; for interactome B they include known and plausible plasminogen-binding surface adhesins
+          and secreted enzymes, alongside uncharacterised proteins.</p>
+          <div class="note">This is the precision that matters for the intended use: ppIRIS is a triage tool
+          that shrinks an experimental search space for bacterial and host–pathogen systems. A high score is a
+          hypothesis, not a result, and recovery is uneven across protein families.</div>
+        </div>
+        <div class="card widget">
+          <div class="widget-head"><div class="grow"><h3 style="margin:0">Structural follow-up on selected pairs</h3>
+            <span class="muted" style="font-size:13.5px">AlphaFold 3, after dropping any partner ≥ 50% disordered</span></div></div>
+          <div class="tablebox" style="max-height:none"><table class="data" id="tbAF3"></table></div>
+          <p class="caption">These span real biological plausibility, from well-supported (SmeZ–ITGA4, in line with
+          known pathogen–integrin adhesion) to frankly speculative (SmeZ–LRRN1). Note the asymmetry with the
+          validated set: <b>thirty AP-MS-detected interactions with high MiST scores all modelled below ipTM 0.5</b>,
+          so a low AlphaFold score here is not evidence against an interaction, and ppIRIS is not a structure
+          predictor.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ── explorer ──────────────────────────────────────────────────── -->
-<section id="explorer">
+<section id="explorer" class="band">
   <div class="wrap">
     <div class="rule"></div>
     <h2>Explore the screens</h2>
@@ -468,47 +516,28 @@ pip install -e ppiris</pre>
   </div>
 </section>
 
-<!-- ── scope ─────────────────────────────────────────────────────── -->
-<section id="scope" class="band">
-  <div class="wrap">
-    <div class="rule"></div>
-    <h2>Scope and caveats</h2>
-    <div class="grid2">
-      <div class="card">
-        <h3 class="tint">What ppIRIS is for</h3>
-        <ul>
-          <li><b>Reducing an experimental search space.</b> The precision that matters is the prospective one:
-          0.53 and 0.50 across the two AP-MS interactomes, against very large underlying search spaces.</li>
-          <li><b>Bacterial and host–pathogen systems</b>, which is where the training corpus is concentrated.</li>
-          <li><b>Scans that would otherwise be unaffordable</b> — all-against-all over a proteome, on one GPU,
-          in minutes.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 class="tint">What it is not</h3>
-        <ul>
-          <li><b>Not a substitute for an assay.</b> On the curated panel, precision at a 0.5 threshold is 0.163.
-          A high score is a hypothesis.</li>
-          <li><b>Not uniformly reliable across protein families.</b> Recovery is weak for apolipoproteins and
-          negligible for metabolic enzymes; both are under-represented in training.</li>
-          <li><b>Not calibrated against physiological prevalence.</b> Negatives are random non-documented pairs,
-          which carries label noise, and the real signal-to-noise ratio in a cell is closer to 1:1000 than
-          to the 5:1 used in training.</li>
-          <li><b>Not a structure predictor.</b> Low AlphaFold 3 confidence does not disprove a predicted
-          interaction, and high pTM/ipTM can still be a docking artefact.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── cite ──────────────────────────────────────────────────────── -->
+<!-- ── code, data and citation ───────────────────────────────────── -->
 <section id="cite">
   <div class="wrap">
     <div class="rule"></div>
-    <h2>Cite</h2>
-    <div class="card">
-      <pre id="bib">@article{piochi2026ppiris,
+    <h2>Code, data and citation</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3 class="tint">Where everything lives</h3>
+        <ul>
+          <li><b>Model and training code</b>, with the pretrained checkpoint and a Dockerfile:
+          <a href="https://github.com/lupiochi/ppiris">github.com/lupiochi/ppiris</a></li>
+          <li><b>Colab notebook</b>, FASTA in and a scored CSV out:
+          <a href="https://colab.research.google.com/github/lupiochi/ppiris/blob/main/run_ppIRIS.ipynb">run_ppIRIS.ipynb</a></li>
+          <li><b>The thirty Gram-positive × human screens</b> behind the explorer:
+          <a href="https://github.com/lupiochi/grampositive-human-ppIRIS">grampositive-human-ppIRIS</a></li>
+          <li><b>Predicted complex models</b> on Zenodo (10.5281/zenodo.17342127), and the AP-MS proteomics data
+          in PRIDE under accession PXD069402.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="tint">Cite the paper</h3>
+<pre id="bib">@article{piochi2026ppiris,
   title   = {Rapid Proteome-Wide Discovery of Protein--Protein Interactions With ppIRIS},
   author  = {Piochi, Luiz Felipe and Tang, Di and Malmstr{\"o}m, Johan and Karami, Yasaman and Khakzad, Hamed},
   journal = {Advanced Science},
@@ -517,16 +546,11 @@ pip install -e ppiris</pre>
   pages   = {e21310},
   doi     = {10.1002/advs.202521310}
 }</pre>
-      <p style="margin-bottom:0">Model, training code and a Colab notebook:
-      <a href="https://github.com/lupiochi/ppiris">github.com/lupiochi/ppiris</a>.
-      The thirty Gram-positive × human screens behind the explorer:
-      <a href="https://github.com/lupiochi/grampositive-human-ppIRIS">github.com/lupiochi/grampositive-human-ppIRIS</a>.
-      Correspondence: Hamed Khakzad.</p>
+        <p style="margin-bottom:0">Correspondence: Hamed Khakzad.</p>
+      </div>
     </div>
   </div>
 </section>
-
-
 
 <footer>
   <div class="wrap">

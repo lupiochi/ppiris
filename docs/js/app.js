@@ -777,15 +777,18 @@
       setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    var pre = $("bib");
-    var copy = document.createElement("button");
-    copy.className = "ghost copy"; copy.textContent = "Copy";
-    copy.addEventListener("click", function () {
-      navigator.clipboard.writeText(pre.textContent).then(function () {
-        copy.textContent = "Copied"; setTimeout(function () { copy.textContent = "Copy"; }, 1400);
+    document.querySelectorAll("pre").forEach(function (pre) {
+      var label = pre.id === "bib" ? "Copy BibTeX" : "Copy";
+      var text = pre.textContent;
+      var copy = document.createElement("button");
+      copy.className = "ghost copy"; copy.textContent = label;
+      copy.addEventListener("click", function () {
+        navigator.clipboard.writeText(text).then(function () {
+          copy.textContent = "Copied"; setTimeout(function () { copy.textContent = label; }, 1400);
+        });
       });
+      pre.appendChild(copy);
     });
-    pre.appendChild(copy);
 
     var links = Array.prototype.slice.call(document.querySelectorAll("#navLinks a"));
     var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
